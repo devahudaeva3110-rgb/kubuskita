@@ -25,13 +25,18 @@
 1. New → Web Service → hubungkan repo GitHub → root directory `backend`.
 2. Build: `pip install -r requirements.txt`
 3. Start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-4. Environment: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `JWT_SECRET`, `CODE_PEPPER`, `CORS_ORIGINS`, `ADMIN_KEY`, `ENV=production`.
+4. Environment: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `JWT_SECRET`, `CODE_PEPPER`, `CORS_ORIGINS`, `ADMIN_KEY`, `ENV=production`, `PYTHON_VERSION=3.12.8`.
+   - `CODE_PEPPER` **wajib sama persis** dengan nilai di `backend/.env` saat menjalankan `generate_codes.py`; kalau berbeda, semua kode siswa ditolak ("Kode tidak dikenal").
+   - `SUPABASE_SERVICE_ROLE_KEY` boleh kunci lama `service_role` (eyJ…) atau kunci baru `sb_secret_…`.
+   - `CORS_ORIGINS` diisi alamat Vercel setelah frontend online (langkah 5).
 5. Health check path: `/health`.
 
 ## 4. Frontend di Vercel
 1. Import repo → root directory `frontend` → framework **Vite**.
 2. Env: `VITE_API_BASE_URL=https://<nama>.onrender.com`.
 3. Deploy → buka di Chrome Android → menu ⋮ → **Tambahkan ke layar utama**.
+4. `frontend/vercel.json` sudah mengatur agar halaman seperti `/beranda` tidak 404 saat di-refresh.
+5. Kembali ke Render → ubah `CORS_ORIGINS` menjadi `https://<nama>.vercel.app,http://localhost:5173` → Save.
 
 ## 5. Mengatasi tidur/jeda layanan gratis
 - Frontend memanggil `GET /health` saat dibuka dan menampilkan "Menyiapkan aplikasi…" selama server bangun.
