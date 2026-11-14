@@ -1,0 +1,17 @@
+# rahasia & data siswa
+.env
+kode_*.csv
+data_export/
+
+# python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# node
+node_modules/
+dist/
+dev-dist/
+
+# file sementara Office
+~$*

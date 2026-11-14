@@ -1,0 +1,64 @@
+/* Token desain — lihat docs/design.md §2. Oranye --edge HANYA untuk rusuk. */
+:root {
+  --bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --surface-2: #EEF1F5;
+  --text: #1C2430;
+  --text-muted: #5B6675;
+  --border: #DDE2E8;
+  --primary: #1F5FBF;
+  --primary-ink: #FFFFFF;
+  --edge: #E8740C;
+  --edge-bg: #FCE9D8;
+  --unit-cube: #7FA7E0;
+  --water: #4FB3C9;
+  --ok: #1E8E4F;
+  --ok-bg: #E6F4EC;
+  --err: #C0392B;
+  --err-bg: #FBEAEA;
+  --hint: #7A5AF8;
+  --hint-bg: #F1EDFF;
+  --asked: #1F5FBF;
+  --asked-bg: #E3EDFB;
+
+  --font: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-body: 16px;
+  --fs-sm: 14px;
+  --fs-lg: 18px;
+  --fs-h2: 20px;
+  --fs-h1: 24px;
+  --fs-math: 22px;
+  --lh: 1.5;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --radius: 12px;
+  --tap: 48px;
+  --header-h: 56px;
+  --footer-h: 72px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161C;
+    --surface: #1B2129;
+    --surface-2: #232B35;
+    --text: #E8ECF1;
+    --text-muted: #A3AEBB;
+    --border: #2C343F;
+    --primary: #5B93E6;
+    --primary-ink: #0B1320;
+    --edge-bg: #3A2614;
+    --ok: #4CC488;
+    --ok-bg: #12301F;
+    --err: #F07A6E;
+    --err-bg: #3A1A17;
+    --hint: #A592FF;
+    --hint-bg: #251E45;
+    --asked: #8DB6F2;
+    --asked-bg: #1A2B45;
+  }
+}
