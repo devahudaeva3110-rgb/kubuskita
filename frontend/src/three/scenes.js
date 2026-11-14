@@ -197,7 +197,7 @@ function waterTank(stage, initial) {
     stage.root.add(label);
     current = 0;
     setFill(props.fill ?? 1);
-    stage.frameSize(SIZE);
+    stage.frameSize(SIZE * 1.1, new THREE.Vector3(0, -0.25, 0));
   }
 
   function setFill(fill) {
@@ -275,8 +275,8 @@ function fillOrWrap(stage, initial) {
       const water = solidBox(S * 0.96, S * 0.96, S * 0.96, COLORS.water, { opacity: 0.8 });
       g.add(glass, water, boxEdges(S, S, S));
       g.position.x = mode === 'both' ? -1.5 : 0;
-      const label = labelSprite('Isi → Volume');
-      label.position.set(g.position.x, -S / 2 - 0.5, 0);
+      const label = labelSprite('Isi → Volume', { scale: 0.42 });
+      label.position.set(g.position.x, -S / 2 - 0.75, S / 2);
       stage.root.add(g, label);
     }
     if (showWrap) {
@@ -288,13 +288,13 @@ function fillOrWrap(stage, initial) {
       );
       g.add(body, faces, boxEdges(S * 1.04, S * 1.04, S * 1.04));
       g.position.x = mode === 'both' ? 1.5 : 0;
-      const label = labelSprite('Bungkus → Luas permukaan');
-      label.position.set(g.position.x, -S / 2 - 0.5, 0);
+      const label = labelSprite('Bungkus → Luas permukaan', { scale: 0.42 });
+      label.position.set(g.position.x, -S / 2 - 0.75, S / 2);
       stage.root.add(g, label);
       faces.scale.setScalar(0.6);
       stage.tween(700, (p) => faces.scale.setScalar(0.6 + 0.4 * p));
     }
-    stage.frameSize(mode === 'both' ? 2.6 : 1.8);
+    stage.frameSize(mode === 'both' ? 2.9 : 2.3, new THREE.Vector3(0, -0.3, 0));
   }
   draw(initial);
   return { update: draw };

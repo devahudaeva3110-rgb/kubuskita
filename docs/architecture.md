@@ -119,3 +119,11 @@ kubuskita/
 | ADR-3 | Three.js murni (tanpa react-three-fiber) | R3F | Lebih sedikit dependensi, kontrol performa penuh |
 | ADR-4 | Render Free untuk API | Railway (kredit trial), Koyeb | Gratis tanpa kartu kredit, cukup untuk 2 bulan uji |
 | ADR-5 | Kode siswa di-*hash* | Simpan teks polos | Kebocoran database tidak membocorkan kredensial |
+
+## 9. Mode mandiri (tanpa backend)
+Bila `VITE_API_BASE_URL` kosong, atau backend tidak bisa dihubungi saat login (galat jaringan/5xx), frontend beralih ke **mode mandiri**:
+
+- `frontend/src/local/server.js` meniru semua endpoint di [api.md](api.md); generator soal, penilaian, miskonsepsi, fading, dan tes adalah salinan JS dari `backend/app/services/`.
+- Data disimpan di `localStorage` (`kk_local_db_v1`) **per perangkat**. Login menerima kode berformat `8A-XXXX` (2 karakter kelas + 4–6 huruf/angka).
+- Konsekuensi: kunci jawaban ada di browser dan **data penelitian tidak terkumpul ke server**. Mode ini untuk demo/uji coba; pengambilan data penelitian tetap memakai backend.
+- Kode yang ditolak backend (401) tidak memicu mode mandiri; hanya gangguan jaringan/server.

@@ -39,7 +39,8 @@ Status: `[ ]` belum · `[~]` berjalan · `[x]` selesai. ID tugas dipakai di pesa
 - [x] 3.8 Layar Latihan + Pemecah Soal Cerita Bertahap
 - [x] 3.9 Ringkasan set + skala usaha mental
 - [~] 3.10 PWA: manifest, ikon, service worker ✔ · antrean jawaban offline (IndexedDB) belum
-- [ ] 3.11 Deploy ke Vercel
+- [x] 3.11 Deploy ke Vercel
+- [x] 3.12 Mode mandiri di browser bila backend tidak tersedia (`frontend/src/local/`, 43 test)
 
 ## Fase 4 — Three.js
 - [x] 4.1 `createStage` (renderer bersama, render on-demand, dispose, fallback)

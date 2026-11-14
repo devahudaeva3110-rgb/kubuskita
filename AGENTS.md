@@ -34,7 +34,7 @@ Setiap perubahan UI/konten harus memenuhi aturan ini. Bila sebuah permintaan ber
 ## Konvensi kode
 - Semua teks yang terlihat siswa dalam **Bahasa Indonesia** sesuai [docs/pedoman-konten.md](docs/pedoman-konten.md). Nama variabel/fungsi dalam bahasa Inggris.
 - Format angka Indonesia (koma desimal, titik ribuan) lewat satu util: `frontend/src/lib/number.js` dan `backend/app/services/numbers.py`.
-- Logika penilaian & kunci jawaban **hanya di backend**.
+- Logika penilaian & kunci jawaban **di backend**. Pengecualian: **mode mandiri** (`frontend/src/local/`) adalah salinan JavaScript dari logika backend yang dipakai bila backend tidak tersedia. Setiap perubahan templat soal/penilaian di `backend/app/services/` **wajib** disalin ke `frontend/src/local/` (dan sebaliknya), lalu kedua test suite dijalankan.
 - Three.js dimuat dengan `import()` dinamis; setiap adegan wajib punya `dispose()` dan SVG fallback.
 - Komponen React: function component + hooks; satu komponen per berkas.
 - Python: type hints, fungsi murni di `services/` agar mudah diuji.

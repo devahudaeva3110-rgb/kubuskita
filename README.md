@@ -15,6 +15,9 @@ Dirancang dengan pengelolaan **Cognitive Load** berdasarkan wawancara siswa, unt
 - **Set latihan pendek** (3–5 soal) dengan konteks nyata: kotak kado, bak air, akuarium.
 - **Login dengan kode siswa**, tanpa email atau kata sandi.
 
+## Mode mandiri
+Tanpa backend (mis. `VITE_API_BASE_URL` belum diisi di Vercel), aplikasi tetap berjalan penuh di browser: login dengan kode format `8A-XXXX` (mis. `8A-TEST`), progres tersimpan di perangkat. Untuk pengumpulan data penelitian, pakai backend. Detail: [docs/architecture.md §9](docs/architecture.md).
+
 ## Teknologi
 | Bagian | Teknologi |
 |---|---|
@@ -51,7 +54,7 @@ Coba di HP: jalankan `npm run dev -- --host`, lalu buka alamat IP laptop dari HP
 ## Test
 ```bash
 cd backend && .venv\Scripts\python -m pytest -q   # 82 test
-cd frontend && npm test                            # 10 test
+cd frontend && npm test                            # 53 test (termasuk mode mandiri)
 cd frontend && npm run build                       # build produksi + PWA
 ```
 

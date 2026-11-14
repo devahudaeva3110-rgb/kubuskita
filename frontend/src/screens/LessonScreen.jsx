@@ -179,7 +179,7 @@ export default function LessonScreen() {
       {!atEnd && (
         <footer className="screen-footer">
           <button className="btn" onClick={index === 0 ? resetSegment : () => go(-1)}>
-            {index === 0 ? '↺ Ulangi' : '← Sebelumnya'}
+            {index === 0 ? '↺ Ulangi' : '← Kembali'}
           </button>
           <button className="btn" onClick={resetSegment} aria-label="Ulangi layar ini">
             ↺

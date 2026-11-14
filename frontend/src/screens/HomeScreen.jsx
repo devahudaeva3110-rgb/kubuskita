@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { api } from '../api/client.js';
+import { api, isLocalMode } from '../api/client.js';
 import ScreenHeader from '../components/ScreenHeader.jsx';
 import { useAuth } from '../state/AuthContext.jsx';
 
@@ -40,6 +40,7 @@ export default function HomeScreen() {
       <div className="screen-body">
         {error && <p className="error-text">{error}</p>}
         {!modules && !error && <p className="muted">Memuat…</p>}
+        {isLocalMode() && <p className="muted small">Mode mandiri: progresmu tersimpan di perangkat ini.</p>}
 
         {progress && !progress.tests.pretest && (
           <button className="card module-card recommended" onClick={() => navigate('/tes/pretest')}>

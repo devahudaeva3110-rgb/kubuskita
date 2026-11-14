@@ -38,6 +38,9 @@
 4. `frontend/vercel.json` sudah mengatur agar halaman seperti `/beranda` tidak 404 saat di-refresh.
 5. Kembali ke Render → ubah `CORS_ORIGINS` menjadi `https://<nama>.vercel.app,http://localhost:5173` → Save.
 
+## 4b. Frontend saja (tanpa backend)
+Bila backend belum bisa di-deploy, biarkan `VITE_API_BASE_URL` **kosong** di Vercel. Aplikasi berjalan dalam **mode mandiri**: semua materi, 3D, latihan, dan tes berjalan di browser; login memakai kode format `8A-XXXX` (mis. `8A-TEST`). Progres tersimpan di HP masing-masing dan **tidak** terkumpul untuk penelitian. Lihat [architecture.md §9](architecture.md).
+
 ## 5. Mengatasi tidur/jeda layanan gratis
 - Frontend memanggil `GET /health` saat dibuka dan menampilkan "Menyiapkan aplikasi…" selama server bangun.
 - Materi dan bank soal latihan lokal tersedia offline sehingga siswa tetap bisa belajar.
