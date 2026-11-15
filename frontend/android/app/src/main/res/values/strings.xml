@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KubusKita</string>
+    <string name="title_activity_main">KubusKita</string>
+    <string name="package_name">id.kubuskita.app</string>
+    <string name="custom_url_scheme">id.kubuskita.app</string>
+</resources>

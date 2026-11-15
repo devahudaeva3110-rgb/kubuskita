@@ -57,7 +57,7 @@ Prioritas: **W** = wajib (MVP), **S** = sebaiknya, **N** = nanti.
 | F-15 | Pretest/Posttest literasi | Instrumen dari dosen (Pak Aan) dimuat sebagai set khusus, tanpa umpan balik | G-1 | S |
 | F-16 | Ekspor data penelitian | Skrip Python mengekspor percobaan, skor, dan rating CL ke CSV | G-1, G-2 | W |
 | F-18 | Isi atau Bungkus? | Aktivitas singkat membedakan volume (mengisi) dan luas permukaan (membungkus/melapisi) lewat 3D dan kata kunci soal | T-19 | W |
-| F-17 | Bundel APK (Capacitor) | Membungkus PWA menjadi APK Android | — | N |
+| F-17 | Bundel APK (Capacitor) | Membungkus PWA menjadi APK Android (selesai, lihat docs/apk-android.md) | — | W |
 
 ## 6. Kebutuhan non-fungsional
 | ID | Kebutuhan |

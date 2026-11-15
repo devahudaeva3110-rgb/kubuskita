@@ -15,3 +15,7 @@ dev-dist/
 
 # file sementara Office
 ~$*
+
+# APK hasil build (dibagikan terpisah, tidak di-commit)
+*.apk
+apk/

@@ -15,6 +15,9 @@ Dirancang dengan pengelolaan **Cognitive Load** berdasarkan wawancara siswa, unt
 - **Set latihan pendek** (3–5 soal) dengan konteks nyata: kotak kado, bak air, akuarium.
 - **Login dengan kode siswa**, tanpa email atau kata sandi.
 
+## Aplikasi Android (APK)
+File siap pasang: **`apk/KubusKita.apk`** (offline, tanpa server). Cara memasang dan membuat ulang: [docs/apk-android.md](docs/apk-android.md).
+
 ## Mode mandiri
 Tanpa backend (mis. `VITE_API_BASE_URL` belum diisi di Vercel), aplikasi tetap berjalan penuh di browser: login dengan kode format `8A-XXXX` (mis. `8A-TEST`), progres tersimpan di perangkat. Untuk pengumpulan data penelitian, pakai backend. Detail: [docs/architecture.md §9](docs/architecture.md).
 

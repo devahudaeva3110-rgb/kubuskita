@@ -1,0 +1,8 @@
+{
+  "appId": "id.kubuskita.app",
+  "appName": "KubusKita",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#F7F8FA"
+  }
+}
