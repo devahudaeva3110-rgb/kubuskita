@@ -39,7 +39,7 @@ Membuka tutor ikut dihitung sebagai memakai petunjuk, jadi ringkasan "tanpa bant
 **Petunjuk bertingkat:** 1 = pertanyaan pemantik, 2 = menunjuk langkah atau alat, 3 = contoh langkah dengan angka lain. Tingkat naik dengan `hintLevelFor(percobaan keliru, giliran siswa)`.
 
 ## Layanan AI & kunci API
-- Bawaan: **Google Gemini** (`gemini-2.5-flash`, tier gratis dari Google AI Studio). Alternatif: **Groq** (`VITE_AI_PROVIDER=groq`).
+- Bawaan: **Google Gemini** (`gemini-3.5-flash-lite`, tier gratis dari Google AI Studio; model lama `gemini-2.5-flash` sudah tidak tersedia untuk kunci baru). Alternatif: **Groq** (`VITE_AI_PROVIDER=groq`).
 - Kunci diisi di `frontend/.env.android.local` (APK) atau `frontend/.env.local` (browser). File ini **tidak di-commit**; contohnya ada di `frontend/.env.android.example`.
 - Kunci ikut tertanam di APK dan secara teknis bisa diambil orang yang membongkar APK. Pakai kunci khusus aplikasi ini, jangan dibagikan ke tempat lain, dan buat kunci baru bila disalahgunakan.
 

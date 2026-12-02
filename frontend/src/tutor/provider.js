@@ -4,12 +4,12 @@
 // Konfigurasi saat build (file .env.android.local / .env.local, TIDAK di-commit):
 //   VITE_AI_PROVIDER = gemini (bawaan) | groq
 //   VITE_AI_API_KEY  = kunci API
-//   VITE_AI_MODEL    = opsional; bawaan gemini-2.5-flash / llama-3.3-70b-versatile
+//   VITE_AI_MODEL    = opsional; bawaan gemini-3.5-flash-lite / llama-3.3-70b-versatile
 // Yang dikirim ke layanan AI hanya teks soal dan percakapan, tanpa identitas siswa.
 
 const PROVIDER = (import.meta.env.VITE_AI_PROVIDER || 'gemini').trim().toLowerCase();
 const KEY = (import.meta.env.VITE_AI_API_KEY || '').trim();
-const DEFAULT_MODEL = { gemini: 'gemini-2.5-flash', groq: 'llama-3.3-70b-versatile' };
+const DEFAULT_MODEL = { gemini: 'gemini-3.5-flash-lite', groq: 'llama-3.3-70b-versatile' };
 const MODEL = (import.meta.env.VITE_AI_MODEL || DEFAULT_MODEL[PROVIDER] || '').trim();
 
 export class TutorError extends Error {
@@ -32,7 +32,7 @@ export function buildGeminiBody(system, messages) {
   return {
     systemInstruction: { parts: [{ text: system }] },
     contents: messages.map((m) => ({ role: m.role === 'tutor' ? 'model' : 'user', parts: [{ text: m.text }] })),
-    generationConfig: { temperature: 0.4, maxOutputTokens: 400, thinkingConfig: { thinkingBudget: 0 } },
+    generationConfig: { temperature: 0.4, maxOutputTokens: 400 },
   };
 }
 
@@ -45,7 +45,20 @@ export function buildOpenAiBody(system, messages) {
   };
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Server AI kadang sibuk (503/500): coba ulang sekali sebelum menyerah. */
 async function post(url, headers, body, timeoutMs) {
+  try {
+    return await postOnce(url, headers, body, timeoutMs);
+  } catch (e) {
+    if (e.code !== 'BUSY') throw e;
+    await sleep(1500);
+    return postOnce(url, headers, body, timeoutMs);
+  }
+}
+
+async function postOnce(url, headers, body, timeoutMs) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   let res;
@@ -59,6 +72,7 @@ async function post(url, headers, body, timeoutMs) {
   const data = await res.json().catch(() => null);
   if (res.status === 429) throw new TutorError('RATE_LIMITED', 'Tutor sedang ramai. Tunggu sebentar, lalu kirim lagi.');
   if (res.status === 400 || res.status === 401 || res.status === 403) throw new TutorError('AUTH', 'Tutor belum bisa dipakai (kunci API bermasalah). Beri tahu gurumu, dan pakai petunjuk tertulis dulu.');
+  if (res.status >= 500) throw new TutorError('BUSY', 'Tutor sedang ramai. Tunggu sebentar, lalu kirim lagi.');
   if (!res.ok) throw new TutorError('SERVER', 'Tutor sedang gangguan. Coba lagi sebentar lagi.');
   return data;
 }
