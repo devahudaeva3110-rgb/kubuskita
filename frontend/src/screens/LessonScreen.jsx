@@ -6,6 +6,9 @@ import ProgressDots from '../components/ProgressDots.jsx';
 import RichText from '../components/RichText.jsx';
 import SceneView from '../components/SceneView.jsx';
 import ScreenHeader from '../components/ScreenHeader.jsx';
+import TutorChat from '../components/TutorChat.jsx';
+import { segmentText } from '../tutor/prompt.js';
+import { tutorConfigured } from '../tutor/provider.js';
 import { LESSONS } from '../content/lessons.js';
 
 const norm = (s) => String(s || '').replace(/\s|\./g, '').toLowerCase();
@@ -21,6 +24,7 @@ export default function LessonScreen() {
   const [picked, setPicked] = useState(null);
   const [inputs, setInputs] = useState({});
   const [checked, setChecked] = useState(false);
+  const [tutorOpen, setTutorOpen] = useState(false);
 
   if (!lesson) return <Navigate to="/beranda" replace />;
   const total = lesson.segments.length;
@@ -54,7 +58,20 @@ export default function LessonScreen() {
 
   return (
     <main className="screen">
-      <ScreenHeader title={lesson.title} right={<ProgressDots total={total + 1} current={index} />} />
+      <ScreenHeader
+        title={lesson.title}
+        right={
+          <span className="row" style={{ gap: 8 }}>
+            <ProgressDots total={total + 1} current={index} />
+            {tutorConfigured() && (
+              <button type="button" className="btn btn-tutor small" onClick={() => setTutorOpen(true)}>
+                Tanya
+              </button>
+            )}
+          </span>
+        }
+      />
+      {tutorOpen && <TutorChat mode="materi" moduleTitle={`${moduleId} ${lesson.title}`} screenText={atEnd ? 'Akhir materi' : segmentText(seg)} onClose={() => setTutorOpen(false)} />}
       <div className="screen-body">
         {atEnd ? (
           <div className="stack">

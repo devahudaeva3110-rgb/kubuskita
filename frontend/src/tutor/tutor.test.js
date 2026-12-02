@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { extractNumbers, guardReply, leaksAnswer, limitWords, wordCount } from './guard.js';
-import { MAX_WORDS, SYSTEM_PROMPT, buildContext, hintLevelFor, openingMessage } from './prompt.js';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ensureQuestion, extractNumbers, fixTerms, guardReply, leaksAnswer, limitWords, wordCount } from './guard.js';
+import { MAX_WORDS, SYSTEM_PROMPT, buildContext, buildMaterialContext, hintLevelFor, materialDigest, openingMessage, segmentText } from './prompt.js';
 import { buildGeminiBody, buildOpenAiBody } from './provider.js';
 
 const item = {
@@ -85,3 +85,82 @@ describe('format permintaan', () => {
 function flatItem() {
   return `${item.stem_parts[0].text} ${item.question_parts[0].text}`;
 }
+
+describe('batas materi', () => {
+  it('ringkasan memuat seluruh modul M1–M6 dan fakta kunci', () => {
+    const d = materialDigest();
+    for (const s of ['M1 Mengenal Kubus', 'M6 Soal Cerita', '12 rusuk', '1 dm³ = 1 liter', '7³=343', 'luas permukaan', 'Pangkat tiga']) expect(d).toContain(s);
+    expect(d).not.toContain('**');
+  });
+  it('prompt sistem mengunci topik ke volume kubus dan menolak topik lain', () => {
+    expect(SYSTEM_PROMPT).toContain('BATAS MATERI');
+    expect(SYSTEM_PROMPT).toMatch(/balok, tabung, bola/);
+    expect(SYSTEM_PROMPT).toContain('RINGKASAN MATERI (satu-satunya sumber)');
+  });
+  it('konteks mode materi berisi layar yang dibuka', () => {
+    const ctx = buildMaterialContext({ moduleTitle: 'M5 Konversi', screenText: 'Ingat: **1 dm³ = 1 liter**' });
+    expect(ctx).toContain('Mode: materi');
+    expect(ctx).toContain('1 dm³ = 1 liter');
+    expect(ctx).not.toContain('**');
+    expect(buildMaterialContext()).toContain('beranda');
+  });
+  it('teks segmen contoh lengkap ikut langkahnya', () => {
+    expect(segmentText({ type: 'worked', problem: 'P.', ask: 'A?', steps: [['Rumus', 'V = s³']] })).toBe('P. A? Rumus: V = s³');
+    expect(openingMessage(null, 'materi')).toMatch(/\?$/);
+  });
+});
+
+describe('model cadangan saat limit', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    vi.resetModules();
+  });
+  it('429 pada model pertama → mencoba model berikutnya', async () => {
+    vi.stubEnv('VITE_AI_API_KEY', 'kunci-uji');
+    vi.stubEnv('VITE_AI_MODEL', 'model-a, model-b');
+    const calls = [];
+    vi.stubGlobal('fetch', async (url) => {
+      calls.push(url);
+      if (url.includes('model-a')) return { status: 429, ok: false, json: async () => ({}) };
+      return { status: 200, ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: 'Berapa rusuknya?' }] } }] }) };
+    });
+    vi.resetModules();
+    const { askModel } = await import('./provider.js');
+    expect(await askModel('SYS', [{ role: 'user', text: 'hai' }])).toBe('Berapa rusuknya?');
+    expect(calls.length).toBe(2);
+  });
+  it('semua model kena limit → pesan ramah', async () => {
+    vi.stubEnv('VITE_AI_API_KEY', 'kunci-uji');
+    vi.stubEnv('VITE_AI_MODEL', 'model-a,model-b');
+    vi.stubGlobal('fetch', async () => ({ status: 429, ok: false, json: async () => ({}) }));
+    vi.resetModules();
+    const { askModel } = await import('./provider.js');
+    await expect(askModel('SYS', [{ role: 'user', text: 'hai' }])).rejects.toThrow(/Tunggu 1 menit/);
+  });
+  it('kunci salah tidak diulang ke model lain', async () => {
+    vi.stubEnv('VITE_AI_API_KEY', 'kunci-uji');
+    vi.stubEnv('VITE_AI_MODEL', 'model-a,model-b');
+    let n = 0;
+    vi.stubGlobal('fetch', async () => (n++, { status: 403, ok: false, json: async () => ({}) }));
+    vi.resetModules();
+    const { askModel } = await import('./provider.js');
+    await expect(askModel('SYS', [{ role: 'user', text: 'hai' }])).rejects.toThrow(/kunci API/);
+    expect(n).toBe(1);
+  });
+});
+
+describe('koreksi istilah & pertanyaan penutup', () => {
+  it('sisi × sisi × sisi dikoreksi menjadi rusuk', () => {
+    expect(fixTerms('yaitu sisi dikali sisi dikali sisi.')).toBe('yaitu rusuk × rusuk × rusuk.');
+    expect(fixTerms('Sisi kali sisi kali sisi')).toBe('rusuk × rusuk × rusuk');
+    expect(fixTerms('Kubus punya 6 sisi.')).toBe('Kubus punya 6 sisi.');
+  });
+  it('balasan tanpa pertanyaan diberi pertanyaan penuntun', () => {
+    expect(ensureQuestion('Coba ingat rumusnya.')).toMatch(/\?$/);
+    expect(ensureQuestion('Berapa rusuknya?')).toBe('Berapa rusuknya?');
+    const g = guardReply('Aku tidak boleh memberi jawaban akhir. Coba ingat rumus volume kubus.', { step });
+    expect(g.text).toMatch(/\?$/);
+    expect(wordCount(g.text)).toBeLessThanOrEqual(MAX_WORDS);
+  });
+});

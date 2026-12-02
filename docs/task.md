@@ -40,7 +40,7 @@ Status: `[ ]` belum · `[~]` berjalan · `[x]` selesai. ID tugas dipakai di pesa
 - [x] 3.9 Ringkasan set + skala usaha mental
 - [~] 3.10 PWA: manifest, ikon, service worker ✔ · antrean jawaban offline (IndexedDB) belum
 - [x] 3.11 Deploy ke Vercel
-- [x] 3.14 Tutor AI interaktif berbasis RMT (Gemini/Groq, `frontend/src/tutor/`, 11 test) — lihat [tutor-ai.md](tutor-ai.md)
+- [x] 3.14 Tutor AI interaktif berbasis RMT (Gemini gratis + model cadangan; beranda, materi, latihan; dikunci pada materi; 20 test + evaluasi langsung 18 situasi) — lihat [tutor-ai.md](tutor-ai.md)
 - [x] 3.13 APK Android offline (Capacitor 6): `apk/KubusKita.apk`, skrip `buat-apk.bat`
 - [x] 3.12 Mode mandiri di browser bila backend tidak tersedia (`frontend/src/local/`, 43 test)
 

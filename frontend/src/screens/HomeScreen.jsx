@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, isLocalMode } from '../api/client.js';
 import ScreenHeader from '../components/ScreenHeader.jsx';
+import TutorChat from '../components/TutorChat.jsx';
+import { tutorConfigured } from '../tutor/provider.js';
 import { useAuth } from '../state/AuthContext.jsx';
 
 const STATUS_TEXT = { done: 'Selesai', recommended: 'Disarankan', available: '' };
@@ -13,6 +15,7 @@ export default function HomeScreen() {
   const [modules, setModules] = useState(null);
   const [progress, setProgress] = useState(null);
   const [error, setError] = useState('');
+  const [tutorOpen, setTutorOpen] = useState(false);
 
   useEffect(() => {
     Promise.all([api.modules(), api.progress()])
@@ -41,6 +44,16 @@ export default function HomeScreen() {
         {error && <p className="error-text">{error}</p>}
         {!modules && !error && <p className="muted">Memuat…</p>}
         {isLocalMode() && <p className="muted small">Mode mandiri: progresmu tersimpan di perangkat ini.</p>}
+        {tutorConfigured() && (
+          <button className="card module-card" onClick={() => setTutorOpen(true)}>
+            <span className="module-num">?</span>
+            <span className="stack" style={{ gap: 2 }}>
+              <strong>Tanya Tutor</strong>
+              <span className="muted small">Belum paham materi volume kubus? Diskusikan di sini.</span>
+            </span>
+          </button>
+        )}
+        {tutorOpen && <TutorChat mode="materi" onClose={() => setTutorOpen(false)} />}
 
         {progress && !progress.tests.pretest && (
           <button className="card module-card recommended" onClick={() => navigate('/tes/pretest')}>

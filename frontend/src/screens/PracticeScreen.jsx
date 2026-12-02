@@ -257,7 +257,9 @@ export default function PracticeScreen() {
   }
 
   const markEditable = phase === 'item' && step?.kind === 'mark';
-  const showHintButton = phase === 'item' && (item.hint_mode === 'open' || wrongSeen);
+  const hintsAllowed = item.hint_mode === 'open' || wrongSeen;
+  const tutorOn = tutorConfigured();
+  const showHintButton = phase === 'item' && (tutorOn || hintsAllowed);
 
   return (
     <main className="screen">
@@ -318,8 +320,8 @@ export default function PracticeScreen() {
         ) : (
           <>
             {showHintButton && (
-              <button className="btn btn-hint" onClick={() => (tutorConfigured() ? setTutorOpen(true) : openHint())}>
-                Butuh bantuan?
+              <button className="btn btn-hint" onClick={() => (tutorOn ? setTutorOpen(true) : openHint())}>
+                {tutorOn ? 'Tanya Tutor' : 'Butuh bantuan?'}
               </button>
             )}
             <button className="btn btn-primary" disabled={busy} onClick={submit}>
@@ -336,10 +338,14 @@ export default function PracticeScreen() {
           doneSteps={doneSteps}
           lastResult={result}
           wrongCount={wrongCount}
-          onOpenHints={() => {
-            setTutorOpen(false);
-            openHint();
-          }}
+          onOpenHints={
+            hintsAllowed
+              ? () => {
+                  setTutorOpen(false);
+                  openHint();
+                }
+              : null
+          }
           onClose={() => setTutorOpen(false)}
         />
       )}

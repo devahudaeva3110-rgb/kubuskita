@@ -61,6 +61,23 @@ export function limitWords(text, max = MAX_WORDS) {
   return text.split(/\s+/).slice(0, max).join(' ') + '…';
 }
 
+/**
+ * Koreksi istilah yang keliru secara matematis: s adalah panjang RUSUK, bukan sisi
+ * (sisi = bidang persegi). Contoh: "sisi kali sisi kali sisi" → "rusuk × rusuk × rusuk".
+ */
+export function fixTerms(text) {
+  return String(text)
+    .replace(/sisi\s*(?:×|x|kali|dikali)\s*sisi\s*(?:×|x|kali|dikali)\s*sisi/gi, 'rusuk × rusuk × rusuk')
+    .replace(/panjang sisi(nya)? kubus/gi, 'panjang rusuk$1 kubus');
+}
+
+/** Setiap balasan diakhiri satu pertanyaan (resiprositas MLE). */
+export function ensureQuestion(text, step = null) {
+  if (/\?\s*$/.test(text)) return text;
+  const q = step ? 'Apa yang akan kamu tulis untuk langkah ini?' : 'Bagian mana yang ingin kamu coba sekarang?';
+  return `${text.replace(/\s+$/, '')} ${q}`;
+}
+
 export function safeFallback(step) {
   const where = step ? ` untuk langkah "${step.label}"` : '';
   return `Jawabannya kamu temukan sendiri, ya. Tulis dulu apa yang diketahui${where}. Bagian mana yang masih membingungkan?`;
@@ -68,7 +85,7 @@ export function safeFallback(step) {
 
 /** Terapkan semua pengaman pada balasan AI. */
 export function guardReply(reply, { secrets = [], problemText = '', step = null } = {}) {
-  const cleaned = plain(reply);
+  const cleaned = fixTerms(plain(reply));
   if (!cleaned || leaksAnswer(cleaned, secrets, problemText)) return { text: limitWords(safeFallback(step)), replaced: true };
-  return { text: limitWords(cleaned), replaced: false };
+  return { text: limitWords(ensureQuestion(cleaned, step)), replaced: false };
 }

@@ -500,3 +500,11 @@
 .chip:disabled {
   opacity: 0.5;
 }
+.btn-tutor {
+  min-height: 40px;
+  padding: 0 var(--sp-3);
+  background: var(--asked-bg);
+  border-color: transparent;
+  color: var(--primary);
+  font-weight: 800;
+}
