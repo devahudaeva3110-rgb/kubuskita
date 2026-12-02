@@ -448,3 +448,55 @@
   color: var(--err);
   font-weight: 700;
 }
+
+/* Tutor AI (F-19): satu balasan terbaru, riwayat bisa dibuka */
+.sheet-tutor .sheet-title {
+  color: var(--primary);
+}
+.sheet-tutor {
+  max-height: 72vh;
+  overflow-y: auto;
+}
+.tutor-log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.tutor-msg {
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius);
+  max-width: 90%;
+}
+.tutor-tutor {
+  background: var(--asked-bg);
+  align-self: flex-start;
+}
+.tutor-student {
+  background: var(--surface-2);
+  align-self: flex-end;
+  font-size: var(--fs-sm);
+}
+.tutor-old {
+  opacity: 0.75;
+  font-size: var(--fs-sm);
+}
+.tutor-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.chip {
+  min-height: 40px;
+  padding: 0 var(--sp-3);
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+.chip:disabled {
+  opacity: 0.5;
+}

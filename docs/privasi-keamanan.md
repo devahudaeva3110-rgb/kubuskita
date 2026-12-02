@@ -36,3 +36,9 @@ Data dihapus atau dianonimkan penuh **paling lambat 6 bulan** setelah penelitian
 ## 5. Aturan untuk AI coding agent
 - Jangan pernah menulis nama siswa asli di kode, komentar, data seed, atau commit.
 - Data contoh memakai alias "Siswa 01" dst. dan kode demo `8A-TEST`.
+
+
+## Tutor AI (F-19)
+- Yang dikirim ke layanan AI (Google Gemini/Groq) hanya teks soal dan isi percakapan; tanpa nama, kode siswa, atau identitas lain.
+- Pada tier gratis, penyedia dapat memakai data untuk meningkatkan layanannya. Siswa diingatkan tidak menulis data pribadi di chat.
+- Kunci API tidak di-commit (`.env.*` di-gitignore) tetapi tertanam di APK; pakai kunci khusus dan ganti bila disalahgunakan.

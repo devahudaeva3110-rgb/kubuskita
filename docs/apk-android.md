@@ -17,6 +17,9 @@ KubusKita tersedia sebagai **file APK** yang bisa dibagikan ke siswa (WhatsApp, 
 3. Bila Play Protect bertanya, pilih **Tetap instal** (APK ini tidak dari Play Store, jadi peringatan itu wajar).
 4. Buka ikon **KubusKita** → masuk dengan kode dari guru.
 
+## Mengaktifkan Tutor AI
+Salin `frontend/.env.android.example` menjadi `frontend/.env.android.local`, isi `VITE_AI_API_KEY`, lalu buat ulang APK. Tanpa kunci atau tanpa internet, tombol bantuan membuka petunjuk tertulis seperti biasa. Detail: [tutor-ai.md](tutor-ai.md).
+
 ## Membuat ulang APK setelah kode diubah
 Klik dua kali **`buat-apk.bat`** di folder proyek. Hasil baru tersimpan di `apk/KubusKita.apk`.
 

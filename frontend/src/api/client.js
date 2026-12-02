@@ -160,3 +160,10 @@ export const api = {
   submitTest: (kind, answers, durationMs) =>
     request(`/tests/${kind}/submit`, { method: 'POST', body: { answers, duration_ms: durationMs } }),
 };
+
+/** Nilai kunci langkah yang belum dikerjakan (hanya mode mandiri) untuk pengaman Tutor AI. */
+export async function tutorSecrets(instanceId) {
+  if (mode !== 'local') return [];
+  const { localTutorSecrets } = await import('../local/server.js');
+  return localTutorSecrets(memoryToken, instanceId);
+}

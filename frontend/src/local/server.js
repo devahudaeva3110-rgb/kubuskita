@@ -400,3 +400,22 @@ export async function localRequest(path, { method = 'GET', body } = {}, token = 
   }
   throw new ApiError(404, 'NOT_FOUND', 'Halaman tidak ditemukan.');
 }
+
+/**
+ * Untuk pengaman Tutor AI (mode mandiri saja): nilai kunci langkah angka yang BELUM
+ * dikerjakan, supaya balasan AI yang menyebut jawaban akhir bisa diganti.
+ * Tidak pernah dikirim ke layanan AI.
+ */
+export function localTutorSecrets(token, instanceId) {
+  try {
+    const student = currentStudent(token);
+    const inst = ownedInstance(student, instanceId);
+    const { steps, expected } = inst.spec;
+    return steps
+      .slice(inst.current_step)
+      .filter((s) => s.kind === 'number' && typeof expected[s.key] === 'number')
+      .map((s) => expected[s.key]);
+  } catch {
+    return [];
+  }
+}

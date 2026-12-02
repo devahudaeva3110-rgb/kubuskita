@@ -11,6 +11,8 @@ import ProgressDots from '../components/ProgressDots.jsx';
 import SceneView from '../components/SceneView.jsx';
 import ScreenHeader from '../components/ScreenHeader.jsx';
 import StepChecklist from '../components/StepChecklist.jsx';
+import TutorChat from '../components/TutorChat.jsx';
+import { tutorConfigured } from '../tutor/provider.js';
 import { LESSONS } from '../content/lessons.js';
 
 /**
@@ -34,6 +36,8 @@ export default function PracticeScreen() {
   const [hintOpen, setHintOpen] = useState(false);
   const [hintLoading, setHintLoading] = useState(false);
   const [wrongSeen, setWrongSeen] = useState(false);
+  const [wrongCount, setWrongCount] = useState(0);
+  const [tutorOpen, setTutorOpen] = useState(false);
   const [why, setWhy] = useState(null);
   const [solution, setSolution] = useState(null);
   const [setInfo, setSetInfo] = useState({ id: null, done: false });
@@ -68,6 +72,8 @@ export default function PracticeScreen() {
       setMarks({});
       setHints([]);
       setWrongSeen(false);
+      setWrongCount(0);
+      setTutorOpen(false);
       setSetInfo({ id: data.set_id, done: false });
       resetStepInput();
       setPhase('item');
@@ -104,7 +110,10 @@ export default function PracticeScreen() {
     try {
       const res = await api.attempt(body);
       setResult(res);
-      if (!res.correct) setWrongSeen(true);
+      if (!res.correct) {
+        setWrongSeen(true);
+        setWrongCount((n) => n + 1);
+      }
       if (res.display !== null && res.display !== undefined) {
         setDoneSteps((d) => [...d, { key: step.key, display: res.display }]);
         if (res.instance_done) {
@@ -309,7 +318,7 @@ export default function PracticeScreen() {
         ) : (
           <>
             {showHintButton && (
-              <button className="btn btn-hint" onClick={openHint}>
+              <button className="btn btn-hint" onClick={() => (tutorConfigured() ? setTutorOpen(true) : openHint())}>
                 Butuh bantuan?
               </button>
             )}
@@ -319,6 +328,21 @@ export default function PracticeScreen() {
           </>
         )}
       </footer>
+
+      {tutorOpen && phase === 'item' && (
+        <TutorChat
+          item={item}
+          step={step}
+          doneSteps={doneSteps}
+          lastResult={result}
+          wrongCount={wrongCount}
+          onOpenHints={() => {
+            setTutorOpen(false);
+            openHint();
+          }}
+          onClose={() => setTutorOpen(false)}
+        />
+      )}
 
       {hintOpen && <HintSheet hints={hints} maxLevel={item.max_hint_level} loading={hintLoading} onMore={moreHint} onClose={() => setHintOpen(false)} />}
 

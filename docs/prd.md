@@ -57,6 +57,7 @@ Prioritas: **W** = wajib (MVP), **S** = sebaiknya, **N** = nanti.
 | F-15 | Pretest/Posttest literasi | Instrumen dari dosen (Pak Aan) dimuat sebagai set khusus, tanpa umpan balik | G-1 | S |
 | F-16 | Ekspor data penelitian | Skrip Python mengekspor percobaan, skor, dan rating CL ke CSV | G-1, G-2 | W |
 | F-18 | Isi atau Bungkus? | Aktivitas singkat membedakan volume (mengisi) dan luas permukaan (membungkus/melapisi) lewat 3D dan kata kunci soal | T-19 | W |
+| F-19 | Tutor AI (RMT) | Chatbot pembimbing proses berpikir: tahapan RMT, petunjuk bertingkat sesuai kesulitan, tanpa jawaban akhir, ≤ 40 kata per balasan ([tutor-ai.md](tutor-ai.md)) | T-03, T-12, T-13, T-14, T-17 | W |
 | F-17 | Bundel APK (Capacitor) | Membungkus PWA menjadi APK Android (selesai, lihat docs/apk-android.md) | — | W |
 
 ## 6. Kebutuhan non-fungsional
